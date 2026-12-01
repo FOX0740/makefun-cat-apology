@@ -28,6 +28,10 @@ def main():
         f.write(LINE)
     # make.fun collects outputs as another user: leave it world-readable.
     os.chmod(path, 0o644)
+    # Verify what was written, so a silent short write cannot slip through.
+    with open(path, "r", encoding="utf-8") as f:
+        if f.read() != LINE:
+            raise ValueError("entry file does not match the entry line")
 
 
 if __name__ == "__main__":
